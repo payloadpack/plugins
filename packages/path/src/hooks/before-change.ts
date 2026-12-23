@@ -22,7 +22,7 @@ import { checkNewPaths, getNewPaths } from '../validation/check-new-paths.js'
 import { checkParent } from '../validation/check-parent.js'
 import { checkSlugs } from '../validation/check-slugs.js'
 import { freePaths, takePaths } from '../validation/take-paths.js'
-import { documentKey, getBulkOperation, getPathContext, takeDocumentWrite, type PathAndAncestorsBefore } from './context.js'
+import { documentKey, getBulkOperation, getPathContext, type PathAndAncestorsBefore } from './context.js'
 
 // Payload fills a field a save leaves out from the latest version, except in a restore. On MongoDB a
 // restored version from before the document had a parent holds none, and Payload's write then leaves
@@ -75,7 +75,14 @@ function getSavedPaths(
 // one where the path, the slug and the ancestors can go into the data Payload writes. Of that write it
 // knows only whether Payload writes the document itself, and the hook after the write looks at the
 // rest. It stores nothing, because Payload's dry-run validate runs this hook too.
-export const checkPathBeforeChange: CollectionBeforeChangeHook = async ({ collection, data, operation, originalDoc, req }) => {
+export const checkPathBeforeChange: CollectionBeforeChangeHook = async ({
+  collection,
+  data,
+  draft,
+  operation,
+  originalDoc,
+  req
+}) => {
   const { payload } = req
   const { slug } = collection
   const localized = isLocalized(slug, payload)
@@ -108,14 +115,14 @@ export const checkPathBeforeChange: CollectionBeforeChangeHook = async ({ collec
   const bulkOperation = getBulkOperation(req, slug)
   const takes = operation === 'update' && document && bulkOperation && !bulkOperation.savedOnTheirOwn.has(String(document.id))
 
-  const documentWrite = takes ? bulkOperation.documentWrite : id === undefined ? undefined : takeDocumentWrite(req, slug, id)
   const paths = getSavedPaths(built, before, {
     collection: slug,
     leavesTrash,
     payload,
     savedLocales,
-    // A save no operation noted, such as a create or a dry run, is taken by its status.
-    writesDocument: documentWrite === 'always' || (documentWrite !== 'never' && publishes)
+    // Payload writes the document itself unless it saves a draft version. A dry run isn't told, so it
+    // goes by its status.
+    writesDocument: draft === undefined ? publishes : !draft
   })
 
   // What a document of a bulk update takes is kept by that bulk update only, so a save that fails after

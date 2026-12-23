@@ -23,7 +23,8 @@ let siteCount = 0
 
 // A site on a database of its own with one version of the plugin, the base's or this pull request's,
 // holding a tree published through that version: 30 sections with 10 pages below each, a line of pages
-// 10 levels deep, and a page with 100 pages below it, which the moves publish at a new slug.
+// 10 levels deep, a page with 100 pages below it, which the moves publish at a new slug, and a page
+// published twice, whose first version the restores bring back.
 async function startSite(version: Version, database: DatabaseName) {
   const name = `query_report_${process.pid}_${siteCount++}`
   const { countQueries, record } = recordQueries()
@@ -56,11 +57,24 @@ async function startSite(version: Version, database: DatabaseName) {
   for (let level = 0; level < 10; level++) [deepestPageId] = await publishAll([{ parent: deepestPageId, slug: `level-${level}` }])
   const [movedPageId] = await publishAll([{ slug: 'moved' }])
   await publishAll(buildChildPages(await publishAll(buildChildPages([movedPageId!], 10, 'shelf')), 9, 'item'))
+  const [restoredPageId] = await publishAll([{ slug: 'restored' }])
+  await update(payload, PAGES, restoredPageId!, { title: 'Restored again' })
+  const {
+    docs: [restoredVersion]
+  } = await payload.findVersions({
+    collection: PAGES,
+    depth: 0,
+    limit: 1,
+    overrideAccess: true,
+    sort: 'createdAt',
+    where: { parent: { equals: restoredPageId } }
+  })
   return {
     deepestPageId: deepestPageId!,
     listQueries: countQueries,
     movedPageId: movedPageId!,
     payload,
+    restoredVersionId: restoredVersion!.id,
     sectionPageId: sectionPageIds[3]!,
     version
   }
@@ -93,6 +107,9 @@ it.each(TESTED_DATABASES)('measures %s', (database) =>
     )
     await measure('Move a page with 100 pages below it', MOVE_RUNS, ({ movedPageId, payload }, index) =>
       update(payload, PAGES, movedPageId, { slug: `moved-${index}` })
+    )
+    await measure('Restore a version of a page', SAVE_RUNS, ({ payload, restoredVersionId }) =>
+      payload.restoreVersion({ collection: PAGES, id: restoredVersionId, overrideAccess: true })
     )
   })
 )
