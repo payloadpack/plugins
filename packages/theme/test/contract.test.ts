@@ -54,7 +54,7 @@ const SCOPE_SELECTOR_BY_STYLESHEET: Record<string, string> = {
 
 const PALETTE_FILES = ['palettes/neutral.css', 'palettes/soft.css', 'palettes/warm.css']
 
-const KEPT_PAYLOAD_ICONS = ['dots', 'error', 'eye', 'minimize-maximize', 'sort', 'spinner', 'success']
+const KEPT_PAYLOAD_ICONS = ['error', 'eye', 'minimize-maximize', 'sort', 'spinner', 'success']
 
 const BUILT_AT_RUNTIME: Record<string, { file: string; snippets: string[] }> = {
   'action-duplicate-locales': {
@@ -218,7 +218,6 @@ const HARD_CODED_BY_PAYLOAD = [
     selector: '.dialog__footer',
     declaration: 'padding-block: var(--spacer-2); padding-inline-start: var(--spacer-3); padding-inline-end: var(--spacer-2);'
   },
-  { file: 'icons/Dots/index.css', selector: '.dots', declaration: 'height: var(--spacer-4);' },
   {
     file: 'elements/FileManager/FileToolbar/index.css',
     selector: '.file-toolbar__filename-btn',

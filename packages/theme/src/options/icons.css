@@ -34,6 +34,7 @@
       .icon--lock,
       .icon--lock-open,
       .icon--logout,
+      .icon--media,
       .icon--minimize-maximize--maximized,
       .icon--minimize-maximize--minimized,
       .icon--more,
@@ -100,6 +101,7 @@
     svg.icon--lock { --payloadpack-icon: url('lucide-static/icons/lock.svg'); }
     svg.icon--lock-open { --payloadpack-icon: url('lucide-static/icons/lock-open.svg'); }
     svg.icon--logout { --payloadpack-icon: url('lucide-static/icons/log-out.svg'); }
+    svg.icon--media { --payloadpack-icon: url('lucide-static/icons/image.svg'); }
     svg.icon--minimize-maximize--maximized { --payloadpack-icon: url('lucide-static/icons/minimize-2.svg'); }
     svg.icon--minimize-maximize--minimized { --payloadpack-icon: url('lucide-static/icons/maximize-2.svg'); }
     svg.icon--more { --payloadpack-icon: url('lucide-static/icons/ellipsis.svg'); --payloadpack-icon-size: 1rem; }
@@ -127,7 +129,7 @@
 
     svg.icon--chevron[width='24'] { --payloadpack-icon-size: 1.125rem; }
     .collapsible__indicator svg.icon--chevron { --payloadpack-icon-size: 1rem; }
-    .document-card__thumbnail--empty svg.icon--document { --payloadpack-icon-size: 1.625rem; }
+    .document-card__thumbnail--empty svg.icon { --payloadpack-icon-size: 1.625rem; }
     .sidebar-tabs__tab svg.icon--align-justified { --payloadpack-icon: url('lucide-static/icons/layers-2.svg'); }
 
     .checkbox-input__check,

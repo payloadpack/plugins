@@ -1,3 +1,6 @@
+/* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
+/* DO NOT MODIFY IT BECAUSE IT COULD BE REWRITTEN AT ANY TIME. */
+
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { SuggestionNotices as SuggestionNotices_db698402d2a149d296f8a0ef3024c267 } from '@payloadpack/redirects/client'
 import { SlugField as SlugField_257b47dc3c37e0ac39a62a66d46de301 } from '@payloadpack/path/client'

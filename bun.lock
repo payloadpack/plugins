@@ -24,12 +24,12 @@
     "apps/path-demo": {
       "name": "@apps/path-demo",
       "dependencies": {
-        "@payloadcms/db-mongodb": "4.0.0-beta.12",
-        "@payloadcms/next": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/db-mongodb": "4.0.0-beta.15",
+        "@payloadcms/next": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@payloadpack/path": "workspace:*",
         "next": "16.4.6",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -45,18 +45,18 @@
     "apps/redirects-bench": {
       "name": "@apps/redirects-bench",
       "dependencies": {
-        "@payloadcms/db-mongodb": "4.0.0-beta.12",
-        "@payloadcms/db-postgres": "4.0.0-beta.12",
-        "@payloadcms/db-sqlite": "4.0.0-beta.12",
-        "@payloadcms/next": "4.0.0-beta.12",
+        "@payloadcms/db-mongodb": "4.0.0-beta.15",
+        "@payloadcms/db-postgres": "4.0.0-beta.15",
+        "@payloadcms/db-sqlite": "4.0.0-beta.15",
+        "@payloadcms/next": "4.0.0-beta.15",
         "@payloadpack/redirects": "workspace:*",
         "next": "16.4.6",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
       "devDependencies": {
-        "@payloadcms/plugin-redirects": "4.0.0-beta.12",
+        "@payloadcms/plugin-redirects": "4.0.0-beta.15",
         "@types/node": "^24.0.0",
         "@types/react": "19.3.0",
         "@types/react-dom": "19.3.0",
@@ -68,13 +68,13 @@
     "apps/redirects-demo": {
       "name": "@apps/redirects-demo",
       "dependencies": {
-        "@payloadcms/db-mongodb": "4.0.0-beta.12",
-        "@payloadcms/next": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/db-mongodb": "4.0.0-beta.15",
+        "@payloadcms/next": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@payloadpack/path": "workspace:*",
         "@payloadpack/redirects": "workspace:*",
         "next": "16.4.6",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -90,13 +90,13 @@
     "apps/theme-demo": {
       "name": "@apps/theme-demo",
       "dependencies": {
-        "@payloadcms/db-sqlite": "4.0.0-beta.12",
-        "@payloadcms/next": "4.0.0-beta.12",
-        "@payloadcms/richtext-lexical": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/db-sqlite": "4.0.0-beta.15",
+        "@payloadcms/next": "4.0.0-beta.15",
+        "@payloadcms/richtext-lexical": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@payloadpack/theme": "workspace:*",
         "next": "16.4.6",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -110,19 +110,19 @@
     },
     "packages/path": {
       "name": "@payloadpack/path",
-      "version": "0.3.2",
+      "version": "0.4.1",
       "devDependencies": {
-        "@payloadcms/db-mongodb": "4.0.0-beta.12",
-        "@payloadcms/db-postgres": "4.0.0-beta.12",
-        "@payloadcms/db-sqlite": "4.0.0-beta.12",
-        "@payloadcms/plugin-nested-docs": "4.0.0-beta.12",
-        "@payloadcms/richtext-lexical": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/db-mongodb": "4.0.0-beta.15",
+        "@payloadcms/db-postgres": "4.0.0-beta.15",
+        "@payloadcms/db-sqlite": "4.0.0-beta.15",
+        "@payloadcms/plugin-nested-docs": "4.0.0-beta.15",
+        "@payloadcms/richtext-lexical": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@types/node": "^24.0.0",
         "@types/react": "19.3.0",
         "embedded-postgres": "18.6.0-beta.19",
         "mongodb-memory-server": "11.3.0",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "rimraf": "6.1.2",
@@ -130,22 +130,22 @@
         "vitest": "5.0.1",
       },
       "peerDependencies": {
-        "@payloadcms/ui": "^4.0.0-beta.12",
-        "payload": "^4.0.0-beta.12",
+        "@payloadcms/ui": "^4.0.0-beta.15",
+        "payload": "^4.0.0-beta.15",
         "react": "^19",
       },
     },
     "packages/redirects": {
       "name": "@payloadpack/redirects",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "dependencies": {
         "re2js": "2.10.0",
       },
       "devDependencies": {
-        "@payloadcms/db-mongodb": "4.0.0-beta.12",
-        "@payloadcms/db-postgres": "4.0.0-beta.12",
-        "@payloadcms/db-sqlite": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/db-mongodb": "4.0.0-beta.15",
+        "@payloadcms/db-postgres": "4.0.0-beta.15",
+        "@payloadcms/db-sqlite": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@payloadpack/path": "workspace:*",
         "@swc/cli": "0.7.9",
         "@swc/core": "^1.10.0",
@@ -153,7 +153,7 @@
         "@types/react": "19.3.0",
         "embedded-postgres": "18.6.0-beta.19",
         "mongodb-memory-server": "11.3.0",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "rimraf": "6.1.2",
@@ -161,24 +161,24 @@
         "vitest": "5.0.1",
       },
       "peerDependencies": {
-        "@payloadcms/ui": "^4.0.0-beta.12",
-        "payload": "^4.0.0-beta.12",
+        "@payloadcms/ui": "^4.0.0-beta.15",
+        "payload": "^4.0.0-beta.15",
         "react": "^19",
       },
     },
     "packages/theme": {
       "name": "@payloadpack/theme",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "devDependencies": {
-        "@payloadcms/richtext-lexical": "4.0.0-beta.12",
-        "@payloadcms/ui": "4.0.0-beta.12",
+        "@payloadcms/richtext-lexical": "4.0.0-beta.15",
+        "@payloadcms/ui": "4.0.0-beta.15",
         "@swc/cli": "0.7.9",
         "@swc/core": "^1.10.0",
         "@types/node": "^24.0.0",
         "@types/react": "19.3.0",
         "copyfiles": "2.4.1",
         "lucide-static": "1.61.0",
-        "payload": "4.0.0-beta.12",
+        "payload": "4.0.0-beta.15",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "rimraf": "6.1.2",
@@ -187,8 +187,8 @@
         "vitest": "5.0.1",
       },
       "peerDependencies": {
-        "@payloadcms/ui": "^4.0.0-beta.12",
-        "payload": "^4.0.0-beta.12",
+        "@payloadcms/ui": "^4.0.0-beta.15",
+        "payload": "^4.0.0-beta.15",
         "react": "^19",
         "react-dom": "^19",
       },
@@ -849,27 +849,27 @@
 
     "@pagefind/windows-x64": ["@pagefind/windows-x64@1.6.0", "", { "os": "win32", "cpu": "x64" }, "sha512-cUA2+yXfbymdJllyMjY5YTBwuOgh0/H53Pn5fYKjDnDjk154Ft4U5RVj3TenWySPL/jG6zJfARUWSlyUyXHlZw=="],
 
-    "@payloadcms/db-mongodb": ["@payloadcms/db-mongodb@4.0.0-beta.12", "", { "dependencies": { "mongoose": "9.11.4", "mongoose-paginate-v2": "1.9.5", "prompts": "2.4.2", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.12" } }, "sha512-QVaDeeyPDIogkJtg6zX2AXOJN6Bd6wQgTvffnZdt6uqmn+LGCOaK6qqhmqZPdalmMYyoPepekNLcE/IhmDNOiQ=="],
+    "@payloadcms/db-mongodb": ["@payloadcms/db-mongodb@4.0.0-beta.15", "", { "dependencies": { "mongoose": "9.13.6", "mongoose-paginate-v2": "1.9.5", "prompts": "2.4.2", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.15" } }, "sha512-fZlxSnZqpYGsjoUtg0suUkPRKNxp/Y4DrbNt9VoSV9fBIMxfqscbxhg5lxSXQdjzIOUZysDN4+GLsF8K2EU+Gg=="],
 
-    "@payloadcms/db-postgres": ["@payloadcms/db-postgres@4.0.0-beta.12", "", { "dependencies": { "@payloadcms/drizzle": "4.0.0-beta.12", "@types/pg": "8.20.0", "console-table-printer": "2.15.0", "drizzle-kit": "0.31.7", "drizzle-orm": "0.45.2", "pg": "8.20.0", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.12" } }, "sha512-LMC5ord79optRTekQTwA7d3wpVguBhLswnt1AGNFiYOavR0M9Xxnq7xm13cjacf33wB3eA0mAVkUtHs+tCUdXQ=="],
+    "@payloadcms/db-postgres": ["@payloadcms/db-postgres@4.0.0-beta.15", "", { "dependencies": { "@payloadcms/drizzle": "4.0.0-beta.15", "@types/pg": "8.20.0", "console-table-printer": "2.15.0", "drizzle-kit": "0.31.7", "drizzle-orm": "0.45.2", "pg": "8.20.0", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.15" } }, "sha512-j7z3/NloRun8YvInbRimd9yTGe5TdAO0PPVjTsWfOPsbZ/NGdodfs4f82zkGBJQYMb9iW2giP2NP0H1TG50/Fg=="],
 
-    "@payloadcms/db-sqlite": ["@payloadcms/db-sqlite@4.0.0-beta.12", "", { "dependencies": { "@libsql/client": "0.14.0", "@payloadcms/drizzle": "4.0.0-beta.12", "console-table-printer": "2.15.0", "drizzle-kit": "0.31.7", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.12" } }, "sha512-Nt2xRlJB0qaTmaSyp3lfum2wHDIEyyimSa5t3IT+ZSup5Ni8PUpK8qG/OuyT12JUs/5zPEa522fFfPnweh2msQ=="],
+    "@payloadcms/db-sqlite": ["@payloadcms/db-sqlite@4.0.0-beta.15", "", { "dependencies": { "@libsql/client": "0.14.0", "@payloadcms/drizzle": "4.0.0-beta.15", "console-table-printer": "2.15.0", "drizzle-kit": "0.31.7", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.15" } }, "sha512-wgUMviLlNNV+/+te+IsNnz1Ak8W7YD41zGwMHca8NjzPlBOTR6ffArBRl3AJfvrX1prMnR0mK2tJKYOU335n4w=="],
 
-    "@payloadcms/drizzle": ["@payloadcms/drizzle@4.0.0-beta.12", "", { "dependencies": { "console-table-printer": "2.15.0", "dequal": "2.0.3", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.12" } }, "sha512-43ks8lHB185jDphHEMFeOl/QPPzQFANHwhqhYVuU5uJbN7MgQa9plypgddIvPKEN6D5mtTy9XrpVSP7Ao2FVww=="],
+    "@payloadcms/drizzle": ["@payloadcms/drizzle@4.0.0-beta.15", "", { "dependencies": { "console-table-printer": "2.15.0", "dequal": "2.0.3", "drizzle-orm": "0.45.2", "prompts": "2.4.2", "to-snake-case": "1.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.15" } }, "sha512-m6yTUoedRlm156KdsntgoxO3wFRyUGNuVeNUVbmEowq3SlL4x6bhP89onK2KNevcEkZvlweyQheXGK7CV+M20Q=="],
 
-    "@payloadcms/graphql": ["@payloadcms/graphql@4.0.0-beta.12", "", { "dependencies": { "graphql-scalars": "1.22.2", "pluralize": "8.0.0", "ts-essentials": "10.0.3", "tsx": "4.23.15" }, "peerDependencies": { "graphql": "^16.8.1", "payload": "4.0.0-beta.12" }, "bin": { "payload-graphql": "bin.js" } }, "sha512-Mm4L+yddVMPuWLeZwiy32Rv/d9FPLMzy21Mf5vOEvcTNU7K566cd6qU9vw53goC1yhEzLW1PpIzwYLN+wYSO3Q=="],
+    "@payloadcms/graphql": ["@payloadcms/graphql@4.0.0-beta.15", "", { "dependencies": { "graphql-scalars": "1.22.2", "pluralize": "8.0.0", "ts-essentials": "10.0.3", "tsx": "4.23.15" }, "peerDependencies": { "graphql": "^16.8.1", "payload": "4.0.0-beta.15" }, "bin": { "payload-graphql": "bin.js" } }, "sha512-8m2oc4Oa7hZZKXDB8VKnEHeB4ZaR0VIPVpXHw9pochq57363xu0BB8HUgpU2zxnBjsrAgU10V553roaAsOKV8Q=="],
 
-    "@payloadcms/next": ["@payloadcms/next@4.0.0-beta.12", "", { "dependencies": { "@dnd-kit/core": "6.3.1", "@dnd-kit/modifiers": "9.0.0", "@dnd-kit/sortable": "10.0.0", "@payloadcms/graphql": "4.0.0-beta.12", "@payloadcms/translations": "4.0.0-beta.12", "@payloadcms/ui": "4.0.0-beta.12", "busboy": "^1.6.0", "dequal": "2.0.3", "file-type": "22.0.1", "graphql-http": "1.22.4", "graphql-playground-html": "1.6.30", "path-to-regexp": "6.3.0", "qs-esm": "8.0.1", "sass": "1.77.4", "uuid": "14.0.0" }, "peerDependencies": { "graphql": "^16.8.1", "next": ">=16.4.5 <17.0.0", "payload": "4.0.0-beta.12" } }, "sha512-KMCQzQN8pPl/87HSeUnxYhRWTC1JOgtiDtwgaVcT5nyC2l+hVRtqw4/Pv+Poo+AeHqBal8me2gYcT1VWXlCHjQ=="],
+    "@payloadcms/next": ["@payloadcms/next@4.0.0-beta.15", "", { "dependencies": { "@dnd-kit/core": "6.3.1", "@dnd-kit/modifiers": "9.0.0", "@dnd-kit/sortable": "10.0.0", "@payloadcms/graphql": "4.0.0-beta.15", "@payloadcms/translations": "4.0.0-beta.15", "@payloadcms/ui": "4.0.0-beta.15", "busboy": "^1.6.0", "dequal": "2.0.3", "file-type": "22.0.1", "graphql-http": "1.22.4", "graphql-playground-html": "1.6.30", "path-to-regexp": "6.3.0", "qs-esm": "8.0.1", "sass": "1.77.4", "uuid": "14.0.0" }, "peerDependencies": { "graphql": "^16.8.1", "next": ">=16.4.5 <17.0.0", "payload": "4.0.0-beta.15" } }, "sha512-IBqe4f17TDw/8HVnaWvvohpCxg71bWc5h1+WcS77c+prdr9ZhjLtp1zB2BOA9J1wltYaYnRl161HP7297uQCaw=="],
 
-    "@payloadcms/plugin-nested-docs": ["@payloadcms/plugin-nested-docs@4.0.0-beta.12", "", { "peerDependencies": { "payload": "4.0.0-beta.12" } }, "sha512-1jqLSz6Z6GU5QLJvHeAUJlQ7bNYhJMuHAyjV7taA/hJ9SdauoSu0mt2lnRdxka//M1jIpSJiXpLqL9tWdVvIcA=="],
+    "@payloadcms/plugin-nested-docs": ["@payloadcms/plugin-nested-docs@4.0.0-beta.15", "", { "peerDependencies": { "payload": "4.0.0-beta.15" } }, "sha512-6C8CSBQQ/JMdkblGkDA9fdPg/6CISOKuANKz8Q/T3/sX+UM+TnlBaAe0/JM+y+P5yfr5UfACXduKo+cHV2IpKA=="],
 
-    "@payloadcms/plugin-redirects": ["@payloadcms/plugin-redirects@4.0.0-beta.12", "", { "dependencies": { "@payloadcms/translations": "4.0.0-beta.12", "payload": "4.0.0-beta.12" } }, "sha512-7zX6ct0jsPFIBCNAC7Es2ETuQb98MBpfKTq2ra70McUQwDg4ndnb+1QVcy+tMcadG9LqAgGuI5c7Z+d3393N0A=="],
+    "@payloadcms/plugin-redirects": ["@payloadcms/plugin-redirects@4.0.0-beta.15", "", { "dependencies": { "@payloadcms/translations": "4.0.0-beta.15", "payload": "4.0.0-beta.15" } }, "sha512-QIM7ezNgppZ/J7xS9h2fY8RVzsgtg2iIzcqw0jxCUet21FTTGfeepL9L/CuxQe6EaDJgGMppUoKd17zXmnJ6TA=="],
 
-    "@payloadcms/richtext-lexical": ["@payloadcms/richtext-lexical@4.0.0-beta.12", "", { "dependencies": { "@lexical/clipboard": "0.53.0", "@lexical/headless": "0.53.0", "@lexical/html": "0.53.0", "@lexical/link": "0.53.0", "@lexical/list": "0.53.0", "@lexical/mark": "0.53.0", "@lexical/markdown": "0.53.0", "@lexical/react": "0.53.0", "@lexical/rich-text": "0.53.0", "@lexical/selection": "0.53.0", "@lexical/table": "0.53.0", "@lexical/utils": "0.53.0", "@payloadcms/translations": "4.0.0-beta.12", "@payloadcms/ui": "4.0.0-beta.12", "acorn": "8.16.0", "bson-objectid": "2.0.4", "csstype": "3.2.3", "dequal": "2.0.3", "escape-html": "1.0.3", "jsox": "1.2.125", "lexical": "0.53.0", "mdast-util-from-markdown": "2.0.3", "mdast-util-mdx-jsx": "3.2.0", "micromark-extension-mdx-jsx": "3.0.2", "qs-esm": "8.0.1", "react-error-boundary": "6.1.1", "ts-essentials": "10.0.3", "uuid": "14.0.0" }, "peerDependencies": { "@faceless-ui/modal": "3.0.2", "@faceless-ui/scroll-info": "2.0.0", "payload": "4.0.0-beta.12", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-jumV8vZxvuaXLKVcu3gknRywTxxe4F6YE7m+G/rNaxFhnJuZHoOnJ4mwz4uPWLiWKSOtaByG5N5YqYuYVJ+gpA=="],
+    "@payloadcms/richtext-lexical": ["@payloadcms/richtext-lexical@4.0.0-beta.15", "", { "dependencies": { "@lexical/clipboard": "0.53.0", "@lexical/headless": "0.53.0", "@lexical/html": "0.53.0", "@lexical/link": "0.53.0", "@lexical/list": "0.53.0", "@lexical/mark": "0.53.0", "@lexical/markdown": "0.53.0", "@lexical/react": "0.53.0", "@lexical/rich-text": "0.53.0", "@lexical/selection": "0.53.0", "@lexical/table": "0.53.0", "@lexical/utils": "0.53.0", "@payloadcms/translations": "4.0.0-beta.15", "@payloadcms/ui": "4.0.0-beta.15", "acorn": "8.16.0", "csstype": "3.2.3", "dequal": "2.0.3", "escape-html": "1.0.3", "jsox": "1.2.125", "lexical": "0.53.0", "mdast-util-from-markdown": "2.0.3", "mdast-util-mdx-jsx": "3.2.0", "micromark-extension-mdx-jsx": "3.0.2", "qs-esm": "8.0.1", "react-error-boundary": "6.1.1", "ts-essentials": "10.0.3", "uuid": "14.0.0" }, "peerDependencies": { "@faceless-ui/modal": "3.0.2", "@faceless-ui/scroll-info": "2.0.0", "payload": "4.0.0-beta.15", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-2RrdHPn03kSujF81i13G10f+vWJFQOKiOxvJX9/aEfLUc8Pu63xP3nR7iUzaqYPZZPluTWTZcElKqbsWy7XxPA=="],
 
-    "@payloadcms/translations": ["@payloadcms/translations@4.0.0-beta.12", "", { "dependencies": { "date-fns": "4.4.0" } }, "sha512-vllWIHcUoNZzd1i6ctMFbKktc2+9MDUMNLoNB1HkRKHEcW/zzRP4trD+ZFjfKwhX3MHrRIHeAskvvZRPcRfYgA=="],
+    "@payloadcms/translations": ["@payloadcms/translations@4.0.0-beta.15", "", { "dependencies": { "date-fns": "4.4.0" } }, "sha512-Wb/dC7Qjrkd5a346kJ0AUKzkan/1TuBkOKFzZBsMzY20qv2Zkll50WCPvhsCaDqwmWcUiDf9WW4ABshUkp0l7A=="],
 
-    "@payloadcms/ui": ["@payloadcms/ui@4.0.0-beta.12", "", { "dependencies": { "@date-fns/tz": "1.2.0", "@dnd-kit/core": "6.3.1", "@dnd-kit/modifiers": "9.0.0", "@dnd-kit/sortable": "10.0.0", "@dnd-kit/utilities": "3.2.2", "@faceless-ui/modal": "3.0.2", "@faceless-ui/scroll-info": "2.0.0", "@faceless-ui/window-info": "3.0.1", "@floating-ui/dom": "1.7.6", "@monaco-editor/react": "4.7.0", "@payloadcms/translations": "4.0.0-beta.12", "@swc/helpers": ">=0.5.17", "bson-objectid": "2.0.4", "date-fns": "4.4.0", "dequal": "2.0.3", "dom-accessibility-api": "0.5.16", "md5": "2.3.0", "object-to-formdata": "4.5.1", "path-to-regexp": "6.3.0", "qs-esm": "8.0.1", "react-datepicker": "9.1.0", "react-image-crop": "10.1.8", "react-select": "5.9.0", "scheduler": "0.25.0", "sonner": "^1.7.2", "ts-essentials": "10.0.3", "use-context-selector": "2.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.12", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-KMI0AOZQmCxJJOeGz8ytUizySV1/JML1EdhpUr0eq6+KsMJ5rv4a9HkusBMIKmgSvPpTVMpMJZji44tHiEOs4g=="],
+    "@payloadcms/ui": ["@payloadcms/ui@4.0.0-beta.15", "", { "dependencies": { "@date-fns/tz": "1.2.0", "@dnd-kit/core": "6.3.1", "@dnd-kit/modifiers": "9.0.0", "@dnd-kit/sortable": "10.0.0", "@dnd-kit/utilities": "3.2.2", "@faceless-ui/modal": "3.0.2", "@faceless-ui/scroll-info": "2.0.0", "@faceless-ui/window-info": "3.0.1", "@floating-ui/dom": "1.7.6", "@monaco-editor/react": "4.7.0", "@payloadcms/translations": "4.0.0-beta.15", "@swc/helpers": ">=0.5.17", "date-fns": "4.4.0", "dequal": "2.0.3", "dom-accessibility-api": "0.5.16", "md5": "2.3.0", "object-to-formdata": "4.5.1", "path-to-regexp": "6.3.0", "qs-esm": "8.0.1", "react-datepicker": "9.1.0", "react-image-crop": "10.1.8", "react-select": "5.9.0", "scheduler": "0.25.0", "sonner": "^1.7.2", "ts-essentials": "10.0.3", "use-context-selector": "2.0.0", "uuid": "14.0.0" }, "peerDependencies": { "payload": "4.0.0-beta.15", "react": "^19.3.1", "react-dom": "^19.3.1" } }, "sha512-Et/bqFZ2zyXZ7y24XdSYcM/02iKjdt4Lyba70xUdDHNmBBHW0IvmYeR9qQFfgrkN68D70Dj2MfWGMykGjLHyTA=="],
 
     "@payloadpack/path": ["@payloadpack/path@workspace:packages/path"],
 
@@ -1222,8 +1222,6 @@
     "browserslist": ["browserslist@4.29.4", "", { "dependencies": { "baseline-browser-mapping": "^2.11.29", "caniuse-lite": "^1.0.30001816", "electron-to-chromium": "^1.5.459", "node-releases": "^2.0.59", "update-browserslist-db": "^1.3.4" }, "bin": { "browserslist": "cli.js" } }, "sha512-2TcbbiwXEq+N0kD36tykpCfyyQigUXmuwNQbnPp4Xk4PX9JOqVIKjJlIDjpH7uY6tmRGoAd+apeT1p60T8wsdA=="],
 
     "bson": ["bson@7.3.4", "", {}, "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA=="],
-
-    "bson-objectid": ["bson-objectid@2.0.4", "", {}, "sha512-vgnKAUzcDoa+AeyYwXCoHyF2q6u/8H46dxu5JN+4/TZeq/Dlinn0K6GvxsCLb3LHUJl0m/TLiEK31kUwtgocMQ=="],
 
     "buffer": ["buffer@5.7.1", "", { "dependencies": { "base64-js": "^1.3.1", "ieee754": "^1.1.13" } }, "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ=="],
 
@@ -1885,7 +1883,7 @@
 
     "mongodb-memory-server-core": ["mongodb-memory-server-core@11.3.0", "", { "dependencies": { "async-mutex": "^0.5.0", "camelcase": "^6.3.0", "debug": "^4.4.3", "find-cache-dir": "^3.3.2", "follow-redirects": "^1.16.0", "https-proxy-agent": "^7.0.6", "mongodb": "~7.5.0", "new-find-package-json": "^2.0.0", "semver": "^7.8.5", "tar-stream": "^3.2.1", "tslib": "^2.8.1", "yauzl": "^3.4.0" } }, "sha512-QBu/RsRpBfcNd5CrBDfCzqcaFPaYpivUzGYUy9YgVc3up78ff0gIHQVD9PLmBLOOxFX6BM9hU6YT0HocZH+s1g=="],
 
-    "mongoose": ["mongoose@9.11.4", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "kareem": "3.4.1", "mongodb": "~7.7", "mpath": "0.9.0", "mquery": "6.0.1", "ms": "2.1.3", "sift": "17.1.3" } }, "sha512-+xME0fduXl1sWF+NZpJHZaNcwQSt+X2vbJ/h7GRSZ/ltLycAkGZSEABhzic0+q3IMF66KqF0viEE5+frchKCAQ=="],
+    "mongoose": ["mongoose@9.13.6", "", { "dependencies": { "@standard-schema/spec": "^1.1.0", "kareem": "3.4.1", "mongodb": "~7.9", "mpath": "0.9.0", "mquery": "6.0.1", "ms": "2.1.3", "sift": "17.1.4" } }, "sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w=="],
 
     "mongoose-lean-virtuals": ["mongoose-lean-virtuals@1.1.1", "", { "dependencies": { "mpath": "^0.8.4" }, "peerDependencies": { "mongoose": ">=5.11.10" } }, "sha512-8chOqpVE3bcoWT2pIgcJeIZlXaOfQCavZgQZF4qytUtjRBqsNMyzUoR16qdw9XL2kC478N8iA8z0AA+NSS0d1A=="],
 
@@ -1995,7 +1993,7 @@
 
     "path-type": ["path-type@4.0.0", "", {}, "sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw=="],
 
-    "payload": ["payload@4.0.0-beta.12", "", { "dependencies": { "@next/env": "16.4.6", "@payloadcms/translations": "4.0.0-beta.12", "@standard-schema/spec": "1.1.0", "@types/busboy": "1.5.4", "bson-objectid": "2.0.4", "busboy": "^1.6.0", "ci-info": "4.4.0", "commander": "15.0.0", "console-table-printer": "2.15.0", "croner": "10.0.1", "dataloader": "2.2.3", "dotenv": "16.4.5", "dotenv-expand": "11.0.6", "file-type": "22.0.1", "get-tsconfig": "4.14.0", "image-dimensions": "2.5.1", "ipaddr.js": "2.3.0", "jose": "6.2.12", "json-schema-to-typescript": "15.0.3", "path-to-regexp": "6.3.0", "pino": "10.3.1", "pino-pretty": "13.1.3", "pluralize": "8.0.0", "qs-esm": "8.0.1", "range-parser": "1.2.1", "sanitize-filename": "1.6.4", "sax": "1.6.1", "ts-essentials": "10.0.3", "tsx": "4.23.15", "undici": "7.30.1", "uuid": "14.0.0", "ws": "^8.16.0", "zod": "^4.6.0" }, "peerDependencies": { "graphql": "^16.8.1" }, "bin": { "payload": "bin.js" } }, "sha512-JbfL1SC8tmU8y5No5cqV7j8m/p5w5l86FPIZgyiVpblYCZGHjKwSGn6oQBK0vBQLb5hP7bD+YoO/f06zwqs/ig=="],
+    "payload": ["payload@4.0.0-beta.15", "", { "dependencies": { "@next/env": "16.5.0", "@payloadcms/translations": "4.0.0-beta.15", "@standard-schema/spec": "1.1.0", "@types/busboy": "1.5.4", "busboy": "^1.6.0", "ci-info": "4.4.0", "commander": "15.0.0", "console-table-printer": "2.15.0", "croner": "10.0.1", "dataloader": "2.2.3", "dotenv": "16.4.5", "dotenv-expand": "11.0.6", "file-type": "22.0.1", "get-tsconfig": "4.14.0", "image-dimensions": "2.5.1", "ipaddr.js": "2.3.0", "jose": "6.2.12", "json-schema-to-typescript": "15.0.3", "path-to-regexp": "6.3.0", "pino": "10.3.1", "pino-pretty": "13.1.3", "pluralize": "8.0.0", "qs-esm": "8.0.1", "range-parser": "1.2.1", "sanitize-filename": "1.6.4", "sax": "1.6.1", "ts-essentials": "10.0.3", "tsx": "4.23.15", "undici": "7.30.1", "uuid": "14.0.0", "ws": "^8.16.0", "zod": "^4.6.0" }, "peerDependencies": { "graphql": "^16.8.1" }, "bin": { "payload": "bin.js" } }, "sha512-5Kz22LYn76l4KURYKB1oFnaveogUeDjOmNAyImmuQUGGAScZn0oN/rdHc29wlUtBrD/IL27zZs8cJJIDHQh5eA=="],
 
     "pend": ["pend@1.2.0", "", {}, "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg=="],
 
@@ -2181,7 +2179,7 @@
 
     "shiki": ["shiki@4.6.0", "", { "dependencies": { "@shikijs/core": "4.6.0", "@shikijs/engine-javascript": "4.6.0", "@shikijs/engine-oniguruma": "4.6.0", "@shikijs/langs": "4.6.0", "@shikijs/themes": "4.6.0", "@shikijs/types": "4.6.0", "@shikijs/vscode-textmate": "^10.1.0", "@types/hast": "^3.0.5" } }, "sha512-imjLsVHgPuWhvpU3P+zOekvMYqnel7QmKsFC4Sn0fCuAvaaalBsxwKEsrU8Ko5BdFnZA6Go/8a0RzahS634UgA=="],
 
-    "sift": ["sift@17.1.3", "", {}, "sha512-Rtlj66/b0ICeFzYTuNvX/EF1igRbbnGSvEyT79McoZa/DeGhMyC5pWKOEsZKnpkqtSeovd5FL/bjHWC3CIIvCQ=="],
+    "sift": ["sift@17.1.4", "", {}, "sha512-/OIVvj9Ts1mFwTYzW09YODMPeIOnDoigMOvKSIN44OmaCyhuCH/05UPF45XW7Ax0snmzDzCzdlSYqvqsn8+sIg=="],
 
     "siginfo": ["siginfo@2.0.0", "", {}, "sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g=="],
 
@@ -2537,13 +2535,15 @@
 
     "make-dir/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
 
-    "mongoose/mongodb": ["mongodb@7.7.0", "", { "dependencies": { "@mongodb-js/saslprep": "^1.5.0", "bson": "^7.3.2", "mongodb-connection-string-url": "^7.0.2" }, "peerDependencies": { "@aws-sdk/credential-providers": "^3.806.0", "@mongodb-js/zstd": "^7.0.0", "gcp-metadata": "^7.0.1", "kerberos": "^7.0.0", "mongodb-client-encryption": "^7.2.0", "snappy": "^7.3.2", "socks": "^2.8.6" }, "optionalPeers": ["@aws-sdk/credential-providers", "@mongodb-js/zstd", "gcp-metadata", "kerberos", "mongodb-client-encryption", "snappy", "socks"] }, "sha512-XG1xXEqyouAV8GCb3PuRaujofeXKpAJAPvXYWZgHl6Dz4QHSJ1nRLl0+GpqaLTwKvC0RFE9truOur34RNFY1nw=="],
+    "mongoose/mongodb": ["mongodb@7.9.1", "", { "dependencies": { "@mongodb-js/saslprep": "^1.5.0", "bson": "^7.3.2", "mongodb-connection-string-url": "^7.0.2" }, "peerDependencies": { "@aws-sdk/credential-providers": "^3.806.0", "@mongodb-js/zstd": "^7.0.0", "gcp-metadata": "^7.0.1", "kerberos": "^7.0.0", "mongodb-client-encryption": "^7.2.0", "snappy": "^7.3.2", "socks": "^2.8.6" }, "optionalPeers": ["@aws-sdk/credential-providers", "@mongodb-js/zstd", "gcp-metadata", "kerberos", "mongodb-client-encryption", "snappy", "socks"] }, "sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w=="],
 
     "mongoose-lean-virtuals/mpath": ["mpath@0.8.4", "", {}, "sha512-DTxNZomBcTWlrMW76jy1wvV37X/cNNxPW1y2Jzd4DZkAaC5ZGsm8bfGfNOthcDuRJujXLqiuS6o3Tpy0JEoh7g=="],
 
     "p-locate/p-limit": ["p-limit@3.1.0", "", { "dependencies": { "yocto-queue": "^0.1.0" } }, "sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ=="],
 
     "parse-entities/@types/unist": ["@types/unist@2.0.11", "", {}, "sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA=="],
+
+    "payload/@next/env": ["@next/env@16.5.0", "", {}, "sha512-OjJ76ZNpTqioAHu8DI2MEx5J0hmHwaRHq/rN7KHb0HkjNiryFwvcQ+6hg3WrrFaIBrA7CyyeYm0Sbsy2FQw5uA=="],
 
     "payload/get-tsconfig": ["get-tsconfig@4.14.0", "", { "dependencies": { "resolve-pkg-maps": "^1.0.0" } }, "sha512-yTb+8DXzDREzgvYmh6s9vHsSVCHeC0G3PI5bEXNBHtmshPnO+S5O7qgLEOn0I5QvMy6kpZN8K1NKGyilLb93wA=="],
 

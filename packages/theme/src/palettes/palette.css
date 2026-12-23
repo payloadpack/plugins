@@ -150,6 +150,7 @@
       --color-bg-secondary-hover: inherit;
       --color-bg-secondary-pressed: inherit;
       --color-bg-selected: inherit;
+      --color-bg-selected-area: inherit;
       --color-bg-selected-hover: inherit;
       --color-bg-selected-pressed: inherit;
       --color-bg-selected-strong: inherit;
@@ -650,6 +651,7 @@
     /* 15. Selection */
     & {
       --color-bg-selected: var(--payloadpack-bg-selected, var(--color-bg-tertiary));
+      --color-bg-selected-area: var(--color-bg-transparent-pressed);
       --color-bg-selected-hover: var(--color-bg-selected);
       --color-bg-selected-pressed: var(--color-bg-selected);
       --color-text-selected: var(--color-text);
