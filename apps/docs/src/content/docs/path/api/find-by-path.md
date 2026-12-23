@@ -13,21 +13,22 @@ const found = await findByPath({ path: '/about/team', payload })
 // }
 ```
 
-| Argument         | Purpose                                                                               | Default                    |
-| ---------------- | ------------------------------------------------------------------------------------- | -------------------------- |
-| `payload`        | Your Payload instance                                                                 | Required                   |
-| `path`           | Stored path starting with `/`, without a locale                                       | Required                   |
-| `collections`    | Subset of configured collections to search                                            | All configured collections |
-| `paths`          | Set `true` to also return [paths in each locale](#paths-in-each-locale)               | Omitted                    |
-| `locale`         | Locale to look up (when localization is enabled)                                      | Payload's default locale   |
-| `draft`          | Match the latest draft instead of published docs ([previews](/path/drafts/#previews)) | `false`                    |
-| `depth`          | Relationship population depth, as in `payload.find`                                   | `0`                        |
-| `overrideAccess` | Bypass access control, as in `payload.find`                                           | `true`                     |
-| `disableErrors`  | Set `false` to throw Payload's `Forbidden` for a collection the reader may not read   | `true`                     |
+| Argument         | Purpose                                                                               | Default                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `payload`        | Your Payload instance                                                                 | Required                                                                         |
+| `path`           | Stored path starting with `/`, without a locale                                       | Required                                                                         |
+| `collections`    | Subset of configured collections to search                                            | All configured collections                                                       |
+| `paths`          | Set `true` to also return [paths in each locale](#paths-in-each-locale)               | Omitted                                                                          |
+| `locale`         | Locale to look up (when localization is enabled)                                      | Payload's default locale                                                         |
+| `draft`          | Match the latest draft instead of published docs ([previews](/path/drafts/#previews)) | `false`                                                                          |
+| `depth`          | Relationship population depth, as in `payload.find`                                   | `0`                                                                              |
+| `overrideAccess` | Bypass access control, as in `payload.find`                                           | `true`                                                                           |
+| `disableErrors`  | Set `false` to throw Payload's `Forbidden` for a collection the reader may not read   | `true`                                                                           |
+| `joins`          | Join fields to populate, as in `payload.find`                                         | Payload's defaults, without a hierarchy's `_h_contents` unless `select` names it |
 
 ## Payload find options
 
-`findByPath` also takes these options of `payload.find`, as Payload types them: `select`, `populate`, `where`, `user`, `req`, `context`, `fallbackLocale`, `joins`, `showHiddenFields` and `includeLockStatus`.
+`findByPath` also takes these options of `payload.find`, as Payload types them: `select`, `populate`, `where`, `user`, `req`, `context`, `fallbackLocale`, `showHiddenFields` and `includeLockStatus`.
 
 ```ts
 const found = await findByPath({

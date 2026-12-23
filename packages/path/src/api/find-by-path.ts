@@ -8,7 +8,7 @@ import type {
   TypedCollectionSelect,
   Where
 } from 'payload'
-import { getSelectMode, hasDraftsEnabled } from 'payload/shared'
+import { getSelectMode, hasDraftsEnabled, HIERARCHY_CONTENTS_FIELD } from 'payload/shared'
 
 import { getPathConfig, pickCollections, type PathCollectionSlug } from '../plugin/options.js'
 import { getReservedPathRefusal } from '../validation/get-reserved-path-refusal.js'
@@ -30,20 +30,12 @@ export type FoundByPath<Slug extends PathCollectionSlug = PathCollectionSlug, TS
 
 // The options of Payload's find that findByPath passes on untouched. Nothing else a caller passes
 // reaches the find.
-const PASSED_FIND_OPTIONS = [
-  'context',
-  'fallbackLocale',
-  'includeLockStatus',
-  'joins',
-  'populate',
-  'showHiddenFields',
-  'user'
-] as const
+const PASSED_FIND_OPTIONS = ['context', 'fallbackLocale', 'includeLockStatus', 'populate', 'showHiddenFields', 'user'] as const
 type PassedFindOption = (typeof PASSED_FIND_OPTIONS)[number]
 
 // The ones it takes with Payload's own type and uses itself: with a default of its own, added to
 // its own where, or to see the request's transaction.
-type UsedFindOption = 'depth' | 'disableErrors' | 'overrideAccess' | 'req' | 'where'
+type UsedFindOption = 'depth' | 'disableErrors' | 'joins' | 'overrideAccess' | 'req' | 'where'
 
 // The ones it sets itself or leaves out, since a path finds one document, and a document in the
 // trash has none.
@@ -121,7 +113,8 @@ function buildWhere(path: string, published: boolean, where: Where | undefined):
  * The document at a path, across the collections the plugin is given, for a site's route: one
  * indexed query per collection, run at once, and none for a reserved path. It takes the options of
  * Payload's find that fit one path, defaulting depth to 0, draft to false, overrideAccess to true and
- * disableErrors to true.
+ * disableErrors to true, and leaves out the contents Payload joins to a hierarchy unless joins or
+ * select asks for them.
  */
 export function findByPath<Slug extends PathCollectionSlug = PathCollectionSlug, TSelect extends SelectFor<Slug> = never>(
   args: FindByPathArguments<Slug, TSelect> & { paths: true }
@@ -134,6 +127,7 @@ export async function findByPath<Slug extends PathCollectionSlug = PathCollectio
   depth = 0,
   disableErrors = true,
   draft = false,
+  joins,
   locale,
   overrideAccess = true,
   path,
@@ -150,6 +144,12 @@ export async function findByPath<Slug extends PathCollectionSlug = PathCollectio
   // asks for as %00, finds nothing on every database.
   if (path.includes('\u0000')) return null
   const passedFindOptions = pickPassedFindOptions(otherArguments)
+  // Payload joins the documents that relate to a hierarchy onto every read that leaves the join in,
+  // which on MongoDB turns the lookup into an aggregation.
+  const findJoins: FindOptions<CollectionSlug, SelectType>['joins'] =
+    joins === false || (select as SelectType | undefined)?.[HIERARCHY_CONTENTS_FIELD]
+      ? joins
+      : { [HIERARCHY_CONTENTS_FIELD]: false, ...joins }
 
   const findInCollection = async (collection: CollectionSlug): Promise<FoundByPath<Slug, TSelect> | null> => {
     const published = !draft && hasDraftsEnabled(payload.collections[collection].config)
@@ -160,6 +160,7 @@ export async function findByPath<Slug extends PathCollectionSlug = PathCollectio
       depth,
       disableErrors,
       draft,
+      joins: findJoins,
       locale,
       overrideAccess,
       pagination: false,

@@ -1,4 +1,5 @@
-import { commitTransaction, createPayloadRequest, initTransaction } from 'payload'
+import { commitTransaction, createFolderField, createPayloadRequest, initTransaction } from 'payload'
+import { HIERARCHY_CONTENTS_FIELD } from 'payload/shared'
 import { expect, it } from 'vitest'
 
 import { findByPath } from '../src/index.js'
@@ -117,6 +118,51 @@ describeEachSetup(
           expect.stringContaining(`USING INDEX ${query.collection}_path_idx`)
         )
       }
+    })
+  }
+)
+
+// Payload joins the documents that relate to a hierarchy onto every read of it that leaves its
+// contents join in: on MongoDB through an aggregation in place of the find, on Postgres and SQLite
+// through a subquery on each row it reads.
+describeEachSetup(
+  "with Payload's hierarchy that another collection relates to",
+  {
+    boot: (setup) => ({
+      collections: [
+        { ...titled('topics', setup.localized), hierarchy: true },
+        titled('articles', setup.localized, [createFolderField({ relationTo: 'topics' })])
+      ],
+      options: { collections: ['pages', 'topics'] }
+    })
+  },
+  (test) => {
+    it('finds a path in the hierarchy without reading the documents that relate to it', async () => {
+      const { payload } = test
+      const science = await create(payload, 'topics', { slug: 'science', title: 'Science' })
+      await create(payload, 'articles', { _h_topics: science.id, title: 'Atoms' })
+
+      const lookup = await test.countQueries(async () => {
+        const found = await findByPath({ path: '/science', payload })
+        expect(found).toMatchObject({ collection: 'topics', document: { id: science.id } })
+        expect(found?.document._h_contents).toBeUndefined()
+      })
+
+      expect(lookup.filter(({ operation }) => operation === 'aggregate')).toEqual([])
+      expect(lookup.filter(({ sql }) => sql?.text.includes(HIERARCHY_CONTENTS_FIELD))).toEqual([])
+    })
+
+    it('reads them when joins or select asks for them', async () => {
+      const { payload } = test
+      const physics = await create(payload, 'topics', { slug: 'physics', title: 'Physics' })
+      const article = await create(payload, 'articles', { _h_topics: physics.id, title: 'Quarks' })
+      const contents = { docs: [{ relationTo: 'articles', value: article.id }] }
+
+      const joined = await findByPath({ joins: { [HIERARCHY_CONTENTS_FIELD]: {} }, path: '/physics', payload })
+      expect(joined?.document[HIERARCHY_CONTENTS_FIELD]).toMatchObject(contents)
+
+      const selected = await findByPath({ path: '/physics', payload, select: { [HIERARCHY_CONTENTS_FIELD]: true } })
+      expect(selected?.document[HIERARCHY_CONTENTS_FIELD]).toMatchObject(contents)
     })
   }
 )
