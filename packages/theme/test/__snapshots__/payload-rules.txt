@@ -44,6 +44,7 @@
 .LexicalEditorTheme__relationship__removeButton.btn &:disabled { color: var(--color-text-disabled); pointer-events: none; }
 
 == @payloadcms/richtext-lexical/features/table/client/plugins/TableActionMenuPlugin/index.css
+.table-cell-action-button { position: absolute; inset-block-start: var(--spacer-2); right: var(--spacer-2); }
 .table-action-menu-dropdown { --menu-min-width: 10rem; z-index: 100; display: flex; flex-direction: column; position: fixed; background: var(--color-bg-menu); min-width: var(--menu-min-width); border-radius: var(--radius-large); padding: var(--spacer-2); overflow-y: auto; box-shadow: 0px 0px 0.5px 0px rgba(0, 0, 0, 0.18), 0px 2px 6px 0px rgba(0, 0, 0, 0.12), 0px 10px 16px 0px rgba(0, 0, 0, 0.08); }
 .table-action-menu-dropdown hr { border: none; height: var(--stroke-width-small); margin: var(--spacer-2) calc(var(--spacer-2) * -1); background-color: var(--color-border-menu-separator); }
 .table-action-menu-dropdown .item { padding: var(--spacer-2); color: var(--ramp-white-800); background: transparent; cursor: pointer; font-size: var(--text-body-medium-font-size); font-weight: var(--text-body-medium-font-weight); line-height: var(--text-body-medium-line-height); display: flex; align-items: center; flex-shrink: 0; border: 0; border-radius: var(--radius-medium); width: 100%; text-align: left; }
@@ -128,6 +129,11 @@
 .rich-text-lexical--show-gutter > .rich-text-lexical__wrap > .rich-text-lexical__editor-content > .editor-container > .editor-scroller > .editor > .draggable-block-target-line { inset-inline-start: var(--spacer-5); }
 .rich-text-lexical .ContentEditable__root > * { will-change: margin-top, margin-bottom; transition: margin-top 0.08s, margin-bottom 0.08s; }
 
+== @payloadcms/richtext-lexical/lexical/plugins/handles/KeyboardLineControls/index.css
+.rich-text-lexical > .rich-text-lexical__wrap > .rich-text-lexical__editor-content > .editor-container > .editor-scroller > .editor:has(> .keyboard-line-controls:focus-within) { --keyboard-line-controls-width: calc(var(--spacer-4) * 2); --content-editable-padding-inline-start: calc( var(--keyboard-line-controls-width) + var(--spacer-1) * 2 ); }
+.rich-text-lexical > .rich-text-lexical__wrap > .rich-text-lexical__editor-content > .editor-container > .editor-scroller > .editor:has(> .keyboard-line-controls:focus-within) &:has(> .keyboard-line-controls[data-action-count='1']) { --keyboard-line-controls-width: var(--spacer-4); --content-editable-padding-inline-start: var(--spacer-5); }
+.rich-text-lexical > .rich-text-lexical__wrap > .rich-text-lexical__editor-content > .editor-container > .editor-scroller > .editor:has(> .keyboard-line-controls:focus-within) > .ContentEditable__root { padding-inline-start: var(--content-editable-padding-inline-start); }
+
 == @payloadcms/richtext-lexical/lexical/theme/EditorTheme.css
 .LexicalEditorTheme { --lexical-indent-base-value: var(--spacer-6); --lexical-h1-font-size: 2rem; --lexical-h1-letter-spacing: -0.544px; --lexical-h2-font-size: 1.5rem; --lexical-h2-letter-spacing: var(--text-heading-large-letter-spacing); --lexical-h2-line-height: 2rem; --lexical-h3-font-size: 1.25rem; --lexical-h3-letter-spacing: -0.34px; --lexical-h4-font-size: 1rem; --lexical-h4-letter-spacing: -0.272px; --lexical-h5-font-size: 0.8125rem; --lexical-h5-letter-spacing: -0.221px; --lexical-h6-font-size: 0.6875rem; --lexical-h6-letter-spacing: -0.187px; --lexical-body-letter-spacing: -0.0325px; color: var(--color-text); }
 .LexicalEditorTheme > :first-child { margin-top: 0; }
@@ -183,9 +189,6 @@ html[data-theme='dark'] @media (max-width: 768px) .rich-text-lexical &.error > .
 .app-header__sidebar-toggle &:hover { background-color: var(--color-bg-transparent-hover); }
 .app-header__sidebar-toggle &:focus-visible { outline: none; border-color: var(--color-border-selected); }
 .app-header--nav-open:not(.app-header--embedded) .app-header__sidebar-toggle { display: none; }
-
-== @payloadcms/ui/elements/ArrayAction/index.css
-.array-actions__button.popup-button--active, .array-actions__button.popup-button--active:hover, .array-actions__button.popup-button--active:active { background: var(--color-bg-selected); color: var(--color-icon-selected); }
 
 == @payloadcms/ui/elements/BulkUpload/ActionsBar/index.css
 .bulk-upload--actions-bar__controls .btn { padding: 0; }
@@ -297,9 +300,6 @@ html[data-theme='dark'] @media (max-width: 768px) .rich-text-lexical &.error > .
 .chip--size-medium &:has(.chip__remove) { padding-inline-end: 0; }
 .chip--size-medium &:has(.chip__icon) { padding-inline-start: 0; }
 
-== @payloadcms/ui/elements/ClipboardAction/index.css
-.clipboard-action__button.popup-button--active, .clipboard-action__button.popup-button--active:hover, .clipboard-action__button.popup-button--active:active { background: var(--color-bg-selected); color: var(--color-icon-selected); }
-
 == @payloadcms/ui/elements/CodeEditor/index.css
 .code-editor { direction: ltr; width: 100%; contain: inline-size; height: auto; padding: var(--spacer-2) 0; -webkit-appearance: none; background: var(--field-color-bg); border: var(--stroke-width-small) solid var(--field-color-border); border-radius: var(--field-border-radius); box-shadow: none; font-family: var(--font-mono); font-size: var(--text-body); color: var(--color-text-default-primary); .monaco-editor { } }
 .code-editor &:focus-within { border-color: var(--field-color-border-focus); }
@@ -396,10 +396,9 @@ dialog:has(> .dialog) { position: fixed; inset: 0; display: flex; align-items: c
 .dialog__footer { display: flex; justify-content: flex-end; gap: var(--spacer-2); padding-block: var(--spacer-2); padding-inline-start: var(--spacer-3); padding-inline-end: var(--spacer-2); border-block-start: var(--stroke-width-small) solid var(--color-border); flex-shrink: 0; }
 
 == @payloadcms/ui/elements/DocumentCard/index.css
-.document-card { position: relative; overflow: hidden; border: var(--stroke-width-small) solid var(--color-border); border-radius: var(--radius-large); background: var(--color-bg); }
-.document-card__thumbnail--empty { min-height: 120px; display: flex; align-items: center; justify-content: center; }
+.document-card { --document-card-icon-color: var(--color-text-tertiary); position: relative; overflow: hidden; border: var(--stroke-width-small) solid var(--color-border); border-radius: var(--radius-large); background: var(--color-bg); }
+.document-card__thumbnail--empty { min-height: 120px; display: flex; align-items: center; justify-content: center; color: var(--document-card-icon-color); }
 .document-card__thumbnail--empty svg { width: var(--spacer-6); height: var(--spacer-6); }
-.document-card__thumbnail--empty .icon--document { color: var(--color-text-tertiary); }
 .document-card--link .document-card__title::after { position: absolute; content: ''; inset: 0; }
 .document-card--link .document-card__metadata :is(a, button, input, select, textarea, [tabindex]) { position: relative; z-index: 1; }
 .document-card:focus-visible { border-radius: var(--radius-large); box-shadow: 0 0 0 var(--stroke-width-small) var(--accessibility-focus-color); }
@@ -409,17 +408,12 @@ dialog:has(> .dialog) { position: fixed; inset: 0; display: flex; align-items: c
 .doc-controls__meta { flex-grow: 1; display: flex; flex-direction: column; list-style: none; padding: 0; color: var(--color-text); gap: 0; margin: 0; width: auto; overflow: visible; }
 .doc-controls__meta button { margin: 0; }
 .doc-controls__popup { position: relative; }
-.doc-controls__popup-button.popup-button--active, .doc-controls__popup-button.popup-button--active:hover, .doc-controls__popup-button.popup-button--active:active { background: var(--color-bg-selected); color: var(--color-icon-selected); }
 .doc-controls .popup__trigger-wrap { display: flex; }
 .doc-controls__meta:has(.autosave) .doc-controls__value-wrap { display: none; }
 @media (width > 768px) .doc-controls__meta { flex-direction: row; width: 100%; gap: var(--spacer-2); overflow: hidden; }
 @media (max-width: 1024px) .doc-controls { gap: var(--spacer-2); flex-wrap: wrap; }
 @media (max-width: 1024px) .doc-controls__meta:has(.doc-controls__status) .doc-controls__value { font-size: var(--text-body-small-font-size); font-weight: var(--text-body-small-font-weight); line-height: var(--text-body-small-line-height); letter-spacing: var(--text-body-small-letter-spacing); }
 @media (max-width: 1024px) .doc-controls .autosave { font-size: var(--text-body-small-font-size); font-weight: var(--text-body-small-font-weight); line-height: var(--text-body-small-line-height); letter-spacing: var(--text-body-small-letter-spacing); }
-
-== @payloadcms/ui/elements/DocumentFields/RequiredFieldsInfo/index.css
-.document-fields__edit:has(> .required-fields-info):dir(ltr) > .document-fields__fields > .field-type:first-child .field-error.tooltip--caret-right { translate: max(calc(-1 * var(--spacer-5)), calc(var(--spacer-1) - var(--tooltip-x))) 0; }
-.document-fields__edit:has(> .required-fields-info):dir(rtl) > .document-fields__fields > .field-type:first-child .field-error.tooltip--caret-left { translate: min(var(--spacer-5), calc(100vw - var(--tooltip-x) - 100% - var(--spacer-1))) 0; }
 
 == @payloadcms/ui/elements/DocumentFields/index.css
 .document-fields--has-sidebar:has( .document-fields__sidebar-wrap .document-fields__sidebar-fields > .render-fields:empty ) { --main-width: 100%; --main-border: none; --main-field-margin: initial; }
@@ -454,7 +448,7 @@ dialog:has(> .dialog) { position: fixed; inset: 0; display: flex; align-items: c
 .file-details__remove .btn__icon:hover { border: var(--stroke-width-small) solid var(--special-border-translucent-strong); }
 
 == @payloadcms/ui/elements/FileManager/FileToolbar/index.css
-.file-toolbar__right { display: flex; gap: var(--spacer-1); align-items: center; flex-shrink: 0; }
+.file-toolbar__right { display: flex; flex-wrap: wrap; gap: var(--spacer-1); align-items: center; min-width: 0; }
 .file-toolbar__filename-btn { display: flex; align-items: center; gap: var(--spacer-1); padding: var(--spacer-1) var(--spacer-2); border-radius: var(--radius-medium); background: var(--color-bg); border: var(--stroke-width-small) solid var(--special-border-translucent); cursor: pointer; color: var(--color-text); font-size: var(--text-body-medium-font-size); font-weight: var(--text-body-medium-bold-font-weight); line-height: var(--text-body-medium-bold-line-height); letter-spacing: var(--text-body-medium-letter-spacing); max-width: var(--file-toolbar-filename-max-width); }
 .file-toolbar__filename-btn &:hover { background: var(--color-bg-transparent-hover); }
 .file-toolbar__filename-btn &:active { background: var(--color-bg-transparent-pressed); }
@@ -478,9 +472,6 @@ dialog:has(> .dialog) { position: fixed; inset: 0; display: flex; align-items: c
 .selected-hierarchies__pill.chip--size-medium { height: 1.25rem; padding-inline-start: var(--spacer-1); border-radius: var(--radius-chip); }
 .selected-hierarchies__pill .chip__remove { color: var(--color-icon-secondary); }
 .selected-hierarchies__pill .chip__remove:hover { color: var(--color-text); }
-
-== @payloadcms/ui/elements/Hierarchy/Field/index.css
-.hierarchy-field .field-label { display: flex; font-size: var(--text-body-large-font-size); font-weight: var(--text-body-large-font-weight); line-height: var(--text-body-large-line-height); letter-spacing: var(--text-body-large-letter-spacing); margin: unset; }
 
 == @payloadcms/ui/elements/Hierarchy/Modal/index.css
 .dialog.hierarchy-modal { width: min(900px, calc(100vw - var(--spacer-6))); height: min(700px, calc(100vh - var(--spacer-6))); max-width: calc(100vw - var(--spacer-6)); }
@@ -610,6 +601,7 @@ html[data-enhanced-contrast] .nav-group__toggle .nav-group__indicator, :host([da
 .clickable-arrow--right .icon { transform: rotate(-90deg); }
 .clickable-arrow--left .icon { transform: rotate(90deg); }
 .clickable-arrow--is-disabled .icon .fill { fill: var(--color-icon-disabled); }
+.clickable-arrow--is-disabled .icon .fill html[data-enhanced-contrast] &, :host([data-enhanced-contrast]) & { fill: var(--color-icon-secondary); }
 
 == @payloadcms/ui/elements/PerPage/index.css
 .per-page .btn { min-height: var(--control-height); height: unset; }
@@ -653,8 +645,9 @@ html[data-enhanced-contrast] .nav-group__toggle .nav-group__indicator, :host([da
 
 == @payloadcms/ui/elements/Popup/PopupTrigger/index.css
 .popup-button { height: 100%; color: currentColor; padding: 0; font-size: inherit; line-height: inherit; font-family: inherit; cursor: pointer; display: inline-flex; border-radius: var(--button-radius, 0.3125rem); }
-.popup-button:hover:not(.popup-button--disabled) { background: var(--color-bg-transparent-hover); }
-.popup-button:active:not(.popup-button--disabled), .popup-button--active:not(.popup-button--disabled) { background: var(--color-bg-transparent-pressed); }
+.popup-button:hover:not(.popup-button--disabled, :disabled) { background: var(--color-bg-transparent-hover); }
+.popup-button:active:not(.popup-button--disabled, :disabled), .popup-button--active:not(.popup-button--disabled, :disabled) { background: var(--color-bg-transparent-pressed); }
+.popup-button--disabled, .popup-button:disabled { cursor: not-allowed; }
 
 == @payloadcms/ui/elements/Popup/index.css
 .popup__hidden-content { position: absolute; top: -9999px; left: -9999px; visibility: hidden; pointer-events: none; }
@@ -1129,14 +1122,6 @@ form > .form-submit .btn { width: 100%; }
 == @payloadcms/ui/icons/Clipboard/index.css
 .icon--clipboard { flex-shrink: 0; }
 
-== @payloadcms/ui/icons/Dots/index.css
-.dots { margin: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; background-color: var(--color-bg-secondary); border-radius: var(--button-radius); height: var(--spacer-4); width: var(--spacer-4); }
-.dots &:hover { background-color: var(--color-bg-secondary-hover); }
-.dots &.dots--no-background { background-color: transparent; width: auto; height: auto; }
-.dots &.dots--no-background &:hover { background-color: transparent; }
-.dots &.dots--horizontal { flex-direction: row; }
-.dots > div { width: 2px; height: 2px; border-radius: 100%; background-color: currentColor; }
-
 == @payloadcms/ui/icons/Duplicate/index.css
 .icon--duplicate { flex-shrink: 0; }
 
@@ -1182,6 +1167,7 @@ form > .form-submit .btn { width: 100%; }
 .payload-toast-container .payload-toast-item .payload-toast-action-button, .payload-toast-container .payload-toast-item .payload-toast-cancel-button { order: 1; min-block-size: var(--spacer-4); padding-inline: var(--spacer-2); }
 .payload-toast-container .payload-toast-item .payload-toast-cancel-button, .payload-toast-container .payload-toast-item:not(:has(.payload-toast-cancel-button)) .payload-toast-action-button { margin-inline-start: auto; }
 .payload-toast-container .payload-toast-item .payload-toast-close-button { position: relative; inset: auto; order: 1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-width: var(--spacer-4); min-height: var(--spacer-4); width: auto; height: auto; margin: 0; padding: 0; border: 0; border-radius: var(--radius-medium); background: transparent; color: var(--color-icon); transform: none; cursor: pointer; transition: none; }
+.payload-toast-container .payload-toast-item.toast-loading .payload-toast-close-button { display: none; }
 [data-sonner-toaster][data-theme='dark'].payload-toast-container [data-sonner-toast].payload-toast-item [data-close-button].payload-toast-close-button { background: transparent; border-color: transparent; }
 .payload-toast-container .payload-toast-item .payload-toast-close-button:hover, .payload-toast-container .payload-toast-item .payload-toast-close-button:focus-visible { background: var(--color-bg-hover); }
 [data-sonner-toaster][data-theme='dark'].payload-toast-container [data-sonner-toast].payload-toast-item [data-close-button].payload-toast-close-button:hover, [data-sonner-toaster][data-theme='dark'].payload-toast-container [data-sonner-toast].payload-toast-item [data-close-button].payload-toast-close-button:focus-visible { background: var(--color-bg-hover); }
@@ -1256,11 +1242,6 @@ form > .form-submit .btn { width: 100%; }
 == @payloadcms/ui/views/ForgotPassword/index.css
 .forgot-password__back { display: flex; gap: var(--spacer-1); align-items: center; justify-content: center; min-height: var(--spacer-4); margin-top: var(--spacer-2); padding: 0 var(--spacer-2); color: var(--color-text-brand); }
 
-== @payloadcms/ui/views/HierarchyList/HierarchyTable/index.css
-.hierarchy-tables__name-cell { display: flex; align-items: center; gap: var(--spacer-1); min-width: 0; }
-.hierarchy-tables__name-link { display: flex; align-items: center; gap: var(--spacer-1); min-width: 0; }
-.hierarchy-tables__name-icon { display: flex; flex-shrink: 0; }
-
 == @payloadcms/ui/views/HierarchyList/index.css
 .hierarchy-list .list-header a { text-decoration: none; }
 
@@ -1307,8 +1288,7 @@ form > .form-submit .btn { width: 100%; }
 == @payloadcms/ui/widgets/UploadDropzone/index.css
 .card.upload-dropzone-widget { min-height: calc(var(--spacer-6) * 5); padding: var(--spacer-2); border-radius: var(--radius-large); background: var(--color-bg); }
 .card.upload-dropzone-widget .upload-dropzone-widget__dropzone { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 0; padding: var(--spacer-4) var(--spacer-3); border: var(--stroke-width-small) dashed var(--color-border); border-radius: var(--radius-medium); background: var(--color-bg); text-align: center; }
-.card.upload-dropzone-widget .upload-dropzone-widget__dropzone &:hover { background: var(--color-bg); }
-.card.upload-dropzone-widget .upload-dropzone-widget__dropzone &.dragging { border-color: var(--color-border-selected); background: var(--color-bg-selected); }
+.card.upload-dropzone-widget .upload-dropzone-widget__dropzone &.dragging { border-color: transparent; }
 
 == @payloadcms/ui/widgets/WidgetCard/index.css
 .card.widget-card { --widget-card-visible-rows: 5; --widget-card-row-gap: var(--spacer-1); --widget-card-row-height: 40px; --widget-card-scrollbar-width: 6px; --widget-card-rows-height: calc( (var(--widget-card-row-height) + var(--widget-card-row-gap)) * var(--widget-card-visible-rows) - var(--widget-card-row-gap) ); flex-direction: column; align-items: stretch; gap: var(--spacer-2-5); height: 100%; max-height: calc( (var(--stroke-width-small) * 2) + (var(--spacer-2-5) * 3) + var(--text-heading-medium-line-height) + var(--widget-card-rows-height) ); overflow: hidden; padding: var(--spacer-2-5); }

@@ -231,20 +231,15 @@
     }
 
     .segmented-control__icon,
-    .popup-button:has(> :is(.dots, .icon):only-child) {
+    .popup-button:has(> .icon:only-child) {
       width: var(--button-height);
       height: var(--button-height);
     }
 
-    .popup-button:has(> :is(.dots, .icon):only-child) {
+    .popup-button:has(> .icon:only-child) {
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .dots:not(.dots--no-background) {
-      width: var(--button-height);
-      height: var(--button-height);
     }
 
     .file-toolbar__filename-btn {
@@ -343,6 +338,10 @@
 
     .table-grid-popup__input-group {
       height: var(--control-height);
+    }
+
+    .table-cell-action-button {
+      --button-height: var(--spacer-4);
     }
 
     /* 8. Dialogs */

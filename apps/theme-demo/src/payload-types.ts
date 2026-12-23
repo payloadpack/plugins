@@ -139,20 +139,20 @@ export type UploadTransforms = {
 } | null;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_15861D79".
+ * via the `definition` "LexicalNodes_B16C97AD".
  */
-export type LexicalNodes_15861D79 =
+export type LexicalNodes_B16C97AD =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_15861D79>
-  | SerializedTableNode<LexicalNodes_15861D79>
-  | SerializedTableCellNode<LexicalNodes_15861D79>
-  | SerializedTableRowNode<LexicalNodes_15861D79>
+  | SerializedParagraphNode<LexicalNodes_B16C97AD>
+  | SerializedTableNode<LexicalNodes_B16C97AD>
+  | SerializedTableCellNode<LexicalNodes_B16C97AD>
+  | SerializedTableRowNode<LexicalNodes_B16C97AD>
   | SerializedBlockNode<Code>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_15861D79>
+  | SerializedQuoteNode<LexicalNodes_B16C97AD>
   | SerializedRelationshipNode<
       | 'users'
       | 'folders'
@@ -171,23 +171,23 @@ export type LexicalNodes_15861D79 =
       | 'payload-migrations'
       | 'payload-query-presets'
     >
-  | SerializedAutoLinkNode<LexicalNodes_15861D79, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_15861D79, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_15861D79>
-  | SerializedListItemNode<LexicalNodes_15861D79>
-  | SerializedHeadingNode<LexicalNodes_15861D79>;
+  | SerializedAutoLinkNode<LexicalNodes_B16C97AD, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_B16C97AD, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_B16C97AD>
+  | SerializedListItemNode<LexicalNodes_B16C97AD>
+  | SerializedHeadingNode<LexicalNodes_B16C97AD>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_216729F5".
+ * via the `definition` "LexicalNodes_A61051A9".
  */
-export type LexicalNodes_216729F5 =
+export type LexicalNodes_A61051A9 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_216729F5>
+  | SerializedParagraphNode<LexicalNodes_A61051A9>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_216729F5>
+  | SerializedQuoteNode<LexicalNodes_A61051A9>
   | SerializedRelationshipNode<
       | 'users'
       | 'folders'
@@ -206,11 +206,11 @@ export type LexicalNodes_216729F5 =
       | 'payload-migrations'
       | 'payload-query-presets'
     >
-  | SerializedAutoLinkNode<LexicalNodes_216729F5, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_216729F5, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_216729F5>
-  | SerializedListItemNode<LexicalNodes_216729F5>
-  | SerializedHeadingNode<LexicalNodes_216729F5>;
+  | SerializedAutoLinkNode<LexicalNodes_A61051A9, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_A61051A9, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_A61051A9>
+  | SerializedListItemNode<LexicalNodes_A61051A9>
+  | SerializedHeadingNode<LexicalNodes_A61051A9>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -250,6 +250,9 @@ export interface Config {
     'payload-llm-instructions': PayloadLlmInstruction;
   };
   collectionsJoins: {
+    tags: {
+      _h_contents: 'tags' | 'posts';
+    };
     categories: {
       posts: 'posts';
       products: 'products';
@@ -368,15 +371,9 @@ export interface User {
         refreshedAt?: string | null;
         label?: string | null;
         type?: string | null;
-        metadata?:
-          | {
-              [k: string]: unknown;
-            }
-          | unknown[]
-          | string
-          | number
-          | boolean
-          | null;
+        metadata?: {
+          [k: string]: unknown;
+        } | null;
       }[]
     | null;
   password?: string | null;
@@ -480,7 +477,7 @@ export interface Showcase {
    * Keep this showcase first in every list
    */
   pinned?: boolean | null;
-  body?: LexicalRichText<LexicalNodes_15861D79> | null;
+  body?: LexicalRichText<LexicalNodes_B16C97AD> | null;
   links?:
     | {
         label?: string | null;
@@ -595,7 +592,7 @@ export interface Media {
  * via the `definition` "Content".
  */
 export interface Content {
-  body?: LexicalRichText<LexicalNodes_216729F5> | null;
+  body?: LexicalRichText<LexicalNodes_A61051A9> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'content';
@@ -643,7 +640,7 @@ export interface Post {
    */
   excerpt?: string | null;
   heroImage?: (number | null) | Media;
-  content?: LexicalRichText<LexicalNodes_216729F5> | null;
+  content?: LexicalRichText<LexicalNodes_A61051A9> | null;
   categories?: (number | Category)[] | null;
   relatedPosts?: (number | Post)[] | null;
   slug: string;
@@ -708,7 +705,7 @@ export interface Product {
   stock?: number | null;
   condition?: ('new' | 'refurbished' | 'used') | null;
   gallery?: (number | Media)[] | null;
-  description?: LexicalRichText<LexicalNodes_216729F5> | null;
+  description?: LexicalRichText<LexicalNodes_A61051A9> | null;
   specs?:
     | {
         [k: string]: unknown;
@@ -764,6 +761,20 @@ export interface Tag {
   createdAt: string;
   _h_slugPath?: string | null;
   _h_titlePath?: string | null;
+  _h_contents?: {
+    docs?: (
+      | {
+          relationTo?: 'tags';
+          value: number | Tag;
+        }
+      | {
+          relationTo?: 'posts';
+          value: number | Post;
+        }
+    )[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1358,6 +1369,7 @@ export interface TagsSelect<T extends boolean = true> {
   createdAt?: T;
   _h_slugPath?: T;
   _h_titlePath?: T;
+  _h_contents?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -164,12 +164,7 @@
       margin-top: calc(var(--spacer-2) - var(--spacer-5));
     }
 
-    /* 8. Hierarchy tables */
-    .hierarchy-tables__name-cell > .hierarchy-tables__name-link > .hierarchy-tables__name-icon:empty {
-      margin-inline-start: calc(var(--spacer-2-5) - var(--spacer-1));
-    }
-
-    /* 9. Buttons with an empty icon */
+    /* 8. Buttons with an empty icon */
     .btn__icon:empty {
       display: none;
     }
@@ -182,7 +177,7 @@
       padding-inline: var(--spacer-3);
     }
 
-    /* 10. Document cards */
+    /* 9. Document cards */
     .document-card[role='button'] {
       cursor: pointer;
     }

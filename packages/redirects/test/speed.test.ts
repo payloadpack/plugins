@@ -1,6 +1,6 @@
 import type { SQLiteAdapter } from '@payloadcms/db-sqlite'
-import type { CollectionSlug, Payload } from 'payload'
-import { generateNKeysBetween } from 'payload/shared'
+import { createFolderField, type CollectionSlug, type Payload } from 'payload'
+import { generateNKeysBetween, HIERARCHY_CONTENTS_FIELD } from 'payload/shared'
 import { beforeAll, expect, it } from 'vitest'
 
 import { buildDocumentKey } from '../src/fields/target-document-key.js'
@@ -14,6 +14,7 @@ import {
   createEditorRequest,
   createRedirect,
   findFoundRedirect,
+  foundDocument,
   publish,
   publishChange,
   recordHasDocument,
@@ -493,6 +494,41 @@ describeSite(
         `${readOperation} redirects`,
         `${readOperation} redirects`
       ])
+    })
+  }
+)
+
+// Payload joins the contents of a hierarchy that another collection relates to onto every read of it
+// that leaves the join in: on MongoDB through an aggregation in place of the find, on Postgres and
+// SQLite through a subquery on each row it reads.
+describeSite(
+  "the cost of a lookup without documentSelect, of a document in Payload's hierarchy that another collection relates to",
+  {
+    ownCollections: [
+      {
+        slug: 'topics',
+        access: { read: () => true },
+        admin: { useAsTitle: 'title' },
+        fields: [{ name: 'title', type: 'text' }],
+        hierarchy: true
+      },
+      { slug: 'articles', fields: [createFolderField({ relationTo: 'topics' })] }
+    ],
+    redirects: { buildDocumentPath: ({ document }) => `/${document.title}`, collections: ['topics'], documentSelect: undefined }
+  },
+  (site, { database }) => {
+    const readOperation = READ_OPERATIONS[database]
+
+    it('reads the document a redirect sends visitors to without the contents Payload joins to it', async () => {
+      const science = await site.payload.create({ collection: 'topics', data: { title: 'science' }, overrideAccess: true })
+      await createRedirect(site.payload, { from: '/old-science', to: toDocument('topics', science) })
+
+      const queries = await site.listQueries(async () =>
+        expect(await findFoundRedirect({ path: '/old-science', payload: site.payload })).toEqual(foundDocument('/science'))
+      )
+
+      expect(queries.map(describeQuery)).toEqual([`${readOperation} redirects`, `${readOperation} topics`])
+      expect(queries.filter(({ sql }) => sql?.text.includes(HIERARCHY_CONTENTS_FIELD))).toEqual([])
     })
   }
 )

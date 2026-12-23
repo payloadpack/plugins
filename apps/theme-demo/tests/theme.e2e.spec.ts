@@ -742,9 +742,10 @@ test.describe('Theme values', () => {
 
   test('keeps an open popup button pressed while the pointer is still on it', async ({ page }) => {
     await saveAppearancePreference(page.request, { character: 'studio', palette: 'warm' })
-    await page.goto('/admin/collections/pages')
+    const { docs } = await (await page.request.get('/api/media?limit=1&depth=0')).json()
+    await page.goto(`/admin/collections/media/${docs[0].id}`)
     await waitForHydration(page)
-    const trigger = page.locator('.list-controls__popup .popup-button')
+    const trigger = page.locator('.file-toolbar__filename-btn')
 
     await trigger.click()
 
@@ -768,9 +769,8 @@ test.describe('Theme values', () => {
   })
 
   test("comfortable density sizes an upload's file actions and centers their icons", async ({ page }) => {
-    await page.goto('/admin/collections/media')
-    await page.locator('table tbody tr a').first().click()
-    await page.waitForURL(/\/admin\/collections\/media\/\d+/)
+    const { docs } = await (await page.request.get('/api/media?limit=1&depth=0')).json()
+    await page.goto(`/admin/collections/media/${docs[0].id}`)
     const actions = page.locator('.file-toolbar__right > *')
 
     await expect(actions).toHaveCount(3)
@@ -821,7 +821,7 @@ test.describe('Theme values', () => {
     await waitForHydration(page)
     const table = page.locator('table')
 
-    expect(await elementSize(page, '.list-controls .dots')).toEqual({ height: 36, width: 36 })
+    expect(await elementSize(page, '.list-controls__popup .popup-button')).toEqual({ height: 36, width: 36 })
 
     const before = await table.boundingBox()
     await page.locator('table tbody tr').first().locator('.checkbox-input__input').click()
@@ -1010,10 +1010,7 @@ test.describe('Theme values', () => {
     )
     expect(await computedStyleValue(page, '.nav__link', 'mask-image', '::after')).toContain('data:image/svg+xml')
 
-    await page
-      .getByRole('button', { name: /^Add new/ })
-      .first()
-      .click()
+    await page.locator('.relationship-add-new__add-button').first().click()
     await expect
       .poll(() => computedStyleValue(page, '.doc-drawer__header-close svg.icon--chevron', 'mask-size'))
       .toBe('min(100%, 18px) auto')
