@@ -4,8 +4,6 @@ import type { Id, PathAndAncestors, Paths } from '../path/build-path-and-ancesto
 import type { TakenPaths } from '../validation/take-paths.js'
 import type { ChangedPath } from './paths-change.js'
 
-export type DocumentWrite = 'always' | 'never' | 'whenPublished'
-
 export type PathAndAncestorsBefore = PathAndAncestors & { shownLocales: string[] }
 
 type PathContext = {
@@ -13,31 +11,20 @@ type PathContext = {
   deleted: Map<string, ChangedPath[]>
   // From before a save's write until after it.
   saved: Map<string, PathAndAncestorsBefore>
-  // From before an operation by id until the check before the write.
-  documentWrites: Map<string, DocumentWrite>
 }
 
 const CONTEXT_KEY = 'payloadpackPath'
 
 export function getPathContext(req: PayloadRequest): PathContext {
-  req.context[CONTEXT_KEY] ??= { deleted: new Map(), documentWrites: new Map(), saved: new Map() } satisfies PathContext
+  req.context[CONTEXT_KEY] ??= { deleted: new Map(), saved: new Map() } satisfies PathContext
   return req.context[CONTEXT_KEY] as PathContext
 }
 
 export const documentKey = (collection: string, id: Id) => `${collection}:${id}`
 
-export function takeDocumentWrite(req: PayloadRequest, collection: string, id: Id) {
-  const { documentWrites } = getPathContext(req)
-  const key = documentKey(collection, id)
-  const write = documentWrites.get(key)
-  documentWrites.delete(key)
-  return write
-}
-
 // Payload runs the documents of a bulk update or a bulk delete at once on one request, so they hand
 // each other this.
 export type BulkOperation = {
-  documentWrite: DocumentWrite
   // The documents an operation by id saves while this is on the request, such as a site's hook that
   // saves with the bulk operation's request. They are not of the bulk operation, so they neither
   // take paths nor look at the ones taken.
@@ -59,12 +46,11 @@ const BULK_OPERATIONS = Symbol('payloadpackPathBulkOperations')
 
 const withBulkOperations = (req: PayloadRequest) => req as PayloadRequest & { [BULK_OPERATIONS]?: Map<string, BulkOperation> }
 
-export function startBulkOperation(req: PayloadRequest, collection: string, documentWrite: DocumentWrite) {
+export function startBulkOperation(req: PayloadRequest, collection: string) {
   const bulkOperations = (withBulkOperations(req)[BULK_OPERATIONS] ??= new Map())
   bulkOperations.set(collection, {
     lifting: Promise.resolve(),
     lifts: new Map(),
-    documentWrite,
     savedOnTheirOwn: new Set(),
     takenPaths: new Map()
   })
