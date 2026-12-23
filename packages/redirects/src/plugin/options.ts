@@ -17,8 +17,8 @@ export type BuildDocumentPathArgs = {
   /** The collection the document is in, one of collections. */
   collection: CollectionSlug
   /**
-   * The document at depth 0, with the fields documentSelect names, as the request's user reads it:
-   * the visitor for a lookup, or the editor, drafts included, for a notice.
+   * The document at depth 0, with the fields documentSelect names but no join field, as the request's
+   * user reads it: the visitor for a lookup, or the editor, drafts included, for a notice.
    */
   document: JsonObject & TypeWithID
   /**
@@ -58,7 +58,7 @@ export type RedirectsPluginOptions = {
   collections: CollectionSlug[]
   /**
    * The fields buildDocumentPath reads, such as { path: true }, so a lookup reads only those of the
-   * document a redirect sends visitors to. Without it, the whole document.
+   * document a redirect sends visitors to. Without it, the whole document. Neither reads a join field.
    */
   documentSelect?: SelectType
   /** Changes the redirects collection the plugin builds, such as to add hooks of the site's own. */
@@ -136,6 +136,9 @@ export const findTargetDocument = (
     disableErrors: true,
     draft,
     id,
+    // A join field reads the documents that relate to this one, such as the contents Payload joins to a
+    // hierarchy, which no path is built from.
+    joins: false,
     locale,
     overrideAccess: false,
     req,

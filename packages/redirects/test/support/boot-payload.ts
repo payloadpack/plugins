@@ -34,6 +34,8 @@ export type Site = {
 
 type SiteOptions = {
   localized?: boolean
+  // The site's own collections beside its pages and news.
+  ownCollections?: CollectionConfig[]
   pages?: PagesConfig
   // The site's own pages collection, in a site without @payloadpack/path, which reports its moves from
   // its own hook.
@@ -47,7 +49,7 @@ let startCount = 0
 
 async function startSite(
   { database, transactions }: Setup,
-  { localized = false, pages, pagesWithoutPath, redirects = {} }: SiteOptions
+  { localized = false, ownCollections = [], pages, pagesWithoutPath, redirects = {} }: SiteOptions
 ): Promise<Site> {
   const name = `redirects_${process.pid}_${databaseCount++}`
   const changes: ChangedPath[][] = []
@@ -59,7 +61,8 @@ async function startSite(
       { slug: 'members', auth: true, fields: [] },
       ...(pagesWithoutPath
         ? [pagesWithoutPath]
-        : [buildPublishableCollection('pages', localized, pages), buildPublishableCollection('news', localized)])
+        : [buildPublishableCollection('pages', localized, pages), buildPublishableCollection('news', localized)]),
+      ...ownCollections
     ],
     db: buildAdapter(database, name, record, transactions) as Config['db'],
     localization: localized ? { defaultLocale: 'en', fallback: true, locales: LOCALES } : undefined,

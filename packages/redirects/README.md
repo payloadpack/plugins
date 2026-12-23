@@ -135,14 +135,14 @@ With `@payloadpack/path`, pass `onPathsChanged: suggestRedirects` or call `await
 
 ## Configure
 
-| Option               | Purpose                                                                                                                      | Default             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `collections`        | Collections a redirect can send visitors to a document of                                                                    | Required            |
-| `buildDocumentPath`  | Builds the path of a document a redirect sends visitors to from the document                                                 | Required            |
-| `documentSelect`     | Fields `buildDocumentPath` reads, so a lookup reads only those                                                               | Whole document      |
-| `trackingParameters` | Extra query string parameters no redirect compares, beside `utm_source` and the other defaults                               | Built-in defaults   |
-| `winOverDocuments`   | Lets redirects win over a page at their path: selected redirects (`'perRedirect'`) or every redirect that is On (`'always'`) | Omitted (page wins) |
-| `overrides`          | Function that takes the Redirects collection and returns it changed                                                          | None                |
+| Option               | Purpose                                                                                                                      | Default                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `collections`        | Collections a redirect can send visitors to a document of                                                                    | Required                    |
+| `buildDocumentPath`  | Builds the path of a document a redirect sends visitors to from the document                                                 | Required                    |
+| `documentSelect`     | Fields `buildDocumentPath` reads, so a lookup reads only those                                                               | Every field but join fields |
+| `trackingParameters` | Extra query string parameters no redirect compares, beside `utm_source` and the other defaults                               | Built-in defaults           |
+| `winOverDocuments`   | Lets redirects win over a page at their path: selected redirects (`'perRedirect'`) or every redirect that is On (`'always'`) | Omitted (page wins)         |
+| `overrides`          | Function that takes the Redirects collection and returns it changed                                                          | None                        |
 
 See [Configuration](https://docs.payloadpack.com/redirects/configuration/), [`findRedirect`](https://docs.payloadpack.com/redirects/api/find-redirect/), and [Refusals and errors](https://docs.payloadpack.com/redirects/refusals/).
 
